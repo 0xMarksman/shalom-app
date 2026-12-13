@@ -3,69 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shalom: Torah &amp; Feasts — Support &amp; Privacy</title>
+<title>Shalom: Torah &amp; Feasts — Messianic Bible Reading Plan for iPhone</title>
+<meta name="description" content="Read the weekly parasha, Haftarah, Brit Chadashah and Psalms every day, celebrate every biblical feast, and learn to answer the tough questions about Yeshua. Free for iPhone.">
+<meta property="og:title" content="Shalom: Torah &amp; Feasts">
+<meta property="og:description" content="A Messianic Bible reading plan, feast guides and apologetics library for iPhone.">
+<meta property="og:image" content="https://0xmarksman.github.io/shalom-app/img/1-today.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <style>
-  :root { color-scheme: light dark; --gold: #d6a33d; --ink: #1b1d2e; --muted: #6b6f85; --bg: #f6f5fb; --card: #fff; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #ecebf5; --muted: #a3a6bd; --bg: #0f1022; --card: #1a1c33; } }
+  :root { color-scheme: light dark; --gold: #d6a33d; --ink: #1b1d2e; --muted: #6b6f85; --bg: #f6f5fb; --card: #fff; --accent: #4b40bf; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ecebf5; --muted: #a3a6bd; --bg: #0f1022; --card: #1a1c33; --accent: #d6a33d; } }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-  header { background: linear-gradient(135deg, #121738, #4b40bf 60%, #6b3890); color: #fff; padding: 56px 24px 48px; text-align: center; }
-  header .he { font: 600 40px/1.2 "Times New Roman", serif; color: var(--gold); margin: 0 0 8px; }
-  header h1 { margin: 0; font-size: 30px; }
-  header p { margin: 8px 0 0; opacity: .8; }
-  main { max-width: 720px; margin: -24px auto 48px; padding: 0 20px; }
-  section { background: var(--card); border-radius: 20px; padding: 28px; margin-bottom: 20px; box-shadow: 0 6px 24px rgba(30, 20, 80, .08); }
-  h2 { margin-top: 0; font-size: 22px; }
-  h3 { font-size: 17px; margin: 24px 0 4px; }
-  a { color: #4b40bf; }
-  @media (prefers-color-scheme: dark) { a { color: var(--gold); } }
-  .muted { color: var(--muted); font-size: 15px; }
-  footer { text-align: center; color: var(--muted); font-size: 14px; padding-bottom: 40px; }
+  a { color: var(--accent); }
+  nav { position: absolute; top: 0; left: 0; right: 0; z-index: 1; display: flex; justify-content: flex-end; gap: 22px; padding: 18px 24px; font-size: 15px; }
+  nav a { color: rgba(255,255,255,.85); text-decoration: none; }
+  nav a:hover { color: #fff; }
+
+  .hero { position: relative; background: linear-gradient(135deg, #121738, #4b40bf 60%, #6b3890); color: #fff; text-align: center; padding: 88px 24px 120px; overflow: hidden; }
+  .hero .star { position: absolute; width: 520px; left: -140px; bottom: -160px; opacity: .07; }
+  .hero img.icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+  .hero .he { font: 600 44px/1.2 "Times New Roman", serif; color: var(--gold); margin: 18px 0 4px; }
+  .hero h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -.5px; }
+  .hero p.lede { max-width: 620px; margin: 16px auto 0; font-size: 20px; opacity: .88; }
+  .cta { display: inline-block; margin-top: 30px; padding: 14px 28px; border-radius: 999px; background: var(--gold); color: #1b1d2e; font-weight: 600; text-decoration: none; }
+  .hero .sub { margin-top: 10px; font-size: 14px; opacity: .7; }
+
+  .shots { display: flex; gap: 22px; justify-content: center; margin: -80px auto 0; padding: 0 24px 12px; overflow-x: auto; scroll-snap-type: x mandatory; position: relative; }
+  .shots img { width: 230px; flex: none; border-radius: 26px; box-shadow: 0 18px 50px rgba(20, 10, 70, .28); scroll-snap-align: center; }
+  @media (max-width: 1280px) { .shots { justify-content: flex-start; } }
+
+  main { max-width: 980px; margin: 56px auto 48px; padding: 0 20px; }
+  h2 { font-size: 30px; letter-spacing: -.3px; margin: 0 0 8px; }
+  .center { text-align: center; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; text-align: left; }
+  .card { background: var(--card); border-radius: 22px; padding: 26px; box-shadow: 0 6px 24px rgba(30, 20, 80, .08); }
+  .card .emoji { font-size: 30px; }
+  .card h3 { margin: 10px 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+  .topics span { background: var(--card); border-radius: 999px; padding: 8px 16px; font-size: 15px; box-shadow: 0 3px 12px rgba(30, 20, 80, .06); }
+  section.block { margin-top: 72px; }
+
+  .doc { max-width: 720px; margin: 72px auto 0; }
+  .doc section { background: var(--card); border-radius: 20px; padding: 28px; margin-bottom: 20px; box-shadow: 0 6px 24px rgba(30, 20, 80, .08); }
+  .doc h2 { font-size: 24px; }
+  .doc h3 { font-size: 17px; margin: 24px 0 4px; }
+  .small { font-size: 15px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 20px 0 48px; }
 </style>
 </head>
 <body>
-<header>
+<nav><a href="#features">Features</a><a href="#support">Support</a><a href="#privacy">Privacy</a></nav>
+
+<header class="hero">
+  <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><polygon points="50,6 88,72 12,72"/><polygon points="50,94 12,28 88,28"/></g></svg>
+  <img class="icon" src="img/icon.png" alt="Shalom app icon">
   <p class="he">שָׁלוֹם</p>
   <h1>Shalom: Torah &amp; Feasts</h1>
-  <p>A Messianic Bible reading plan and guide to the biblical feasts</p>
+  <p class="lede">A daily Messianic Bible reading plan, guides to every biblical feast, and a library for growing in — and sharing — your faith in Yeshua.</p>
+  <span class="cta">Coming soon to the App Store</span>
+  <p class="sub">Free for iPhone · No account · Works offline</p>
 </header>
+
+<div class="shots" aria-label="App screenshots">
+  <img src="img/1-today.jpg" alt="Today screen with this week's parasha and today's readings">
+  <img src="img/3-learn.jpg" alt="Learn library with seven topics" loading="lazy">
+  <img src="img/4-answers.jpg" alt="An article answering a common objection" loading="lazy">
+  <img src="img/6-feasts.jpg" alt="Feasts and seasons" loading="lazy">
+  <img src="img/8-prayers.jpg" alt="Blessings in Hebrew, transliteration and English" loading="lazy">
+</div>
+
 <main>
-  <section id="support">
-    <h2>Support</h2>
-    <p>Questions, a reading that looks wrong, or an idea for the app? Email
-      <a href="mailto:markfomin@pm.me">markfomin@pm.me</a> and we'll reply as soon as we can.</p>
-    <h3>About the readings</h3>
-    <p>The daily plan follows the weekly Torah cycle on the diaspora (outside Israel) schedule, using the Hebcal calendar.
-      Verse numbers follow English Bibles, which differ from Hebrew numbering in a few places.
-      Scripture text is the World Messianic Bible, which is in the public domain.</p>
-    <h3>Reading progress</h3>
-    <p>Your progress is stored only on your device. It is included in your iPhone backups, so restoring a backup restores your progress. Deleting the app deletes it.</p>
+  <section id="features" class="block center">
+    <h2>Torah every day, all year</h2>
+    <p class="muted">Built on the synagogue calendar and the New Covenant, for Messianic Jews and everyone who loves Israel's Messiah.</p>
+    <div class="grid">
+      <div class="card"><div class="emoji">📜</div><h3>Daily reading plan</h3><p>The week's parasha by aliyah, the Haftarah every Shabbat, the whole Brit Chadashah and a Psalm a day — aligned with the calendar and every feast.</p></div>
+      <div class="card"><div class="emoji">📖</div><h3>Built-in Bible</h3><p>Every passage opens right in the app in the World Messianic Bible. Adjustable text, full chapters, all 66 books, completely offline.</p></div>
+      <div class="card"><div class="emoji">🕎</div><h3>Feasts &amp; seasons</h3><p>Shabbat, the High Holy Days, Sukkot, Pesach, Shavuot, Chanukah, Purim and more — with dates, meaning, Messianic significance and step-by-step guides.</p></div>
+      <div class="card"><div class="emoji">🙏</div><h3>Blessings</h3><p>Traditional prayers in Hebrew, transliteration and English side by side, ready for your table and congregation.</p></div>
+      <div class="card"><div class="emoji">🎓</div><h3>Learn</h3><p>43 articles on Messianic Judaism, prophecy and apologetics, each with a short answer, a full explanation and tappable Scripture.</p></div>
+      <div class="card"><div class="emoji">🔥</div><h3>Progress &amp; streaks</h3><p>Check off each passage and build a daily streak. Progress syncs across your devices with iCloud — no sign-in needed.</p></div>
+    </div>
   </section>
 
-  <section id="privacy">
-    <h2>Privacy Policy</h2>
-    <p class="muted">Effective December 12, 2026</p>
-    <p>Shalom: Torah &amp; Feasts (“the app”) is designed to respect your privacy. <strong>The app does not collect, store, or share any personal information.</strong></p>
-
-    <h3>Information we collect</h3>
-    <p>None. The app has no accounts, sign-in, analytics, advertising, tracking, or crash reporting, and it does not send data to us or to anyone else.</p>
-
-    <h3>Information stored on your device</h3>
-    <p>The app saves which readings you have marked as read, whether you have started the reading plan, and your preferred text size. This information stays on your device, is never transmitted by the app, and is removed when you delete the app.</p>
-
-    <h3>Network use</h3>
-    <p>All Scripture text and calendar data are built into the app and work offline. If you choose “Open in Tree of Life Version,” the passage opens on bible.com (or the Bible app by YouVersion, if installed), which is governed by that service's own privacy policy.</p>
-
-    <h3>Children</h3>
-    <p>The app does not knowingly collect information from anyone, including children under 13.</p>
-
-    <h3>Changes</h3>
-    <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
-
-    <h3>Contact</h3>
-    <p>Questions about this policy: <a href="mailto:markfomin@pm.me">markfomin@pm.me</a></p>
+  <section class="block center">
+    <h2>Answer the tough questions</h2>
+    <p class="muted">Clear, gracious, Scripture-based answers for Jewish and Gentile friends.</p>
+    <div class="topics">
+      <span>Isaiah 53: the Suffering Servant</span><span>Daniel 9: the timing of Messiah</span><span>God is One — the Shema</span>
+      <span>Torah in the life of a believer</span><span>Did Yeshua rise from the dead?</span><span>Hebrew Roots and One Law</span>
+      <span>Other faiths</span><span>Glossary A–Z</span>
+    </div>
   </section>
+
+  <div class="doc">
+    <section id="support">
+      <h2>Support</h2>
+      <p>Questions, a reading that looks wrong, or an idea for the app? Email
+        <a href="mailto:markfomin@pm.me">markfomin@pm.me</a> and we'll reply as soon as we can.</p>
+      <h3>About the readings</h3>
+      <p>The daily plan follows the weekly Torah cycle on the diaspora (outside Israel) schedule, using the Hebcal calendar.
+        Verse numbers follow English Bibles, which differ from Hebrew numbering in a few places.
+        Scripture text is the World Messianic Bible, which is in the public domain.</p>
+      <h3>Reading progress</h3>
+      <p>Your progress is saved on your device and, if you use iCloud, synced through your own iCloud account so it appears on your other devices and comes back if you reinstall the app.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted small">Effective December 12, 2026</p>
+      <p>Shalom: Torah &amp; Feasts (“the app”) is designed to respect your privacy. <strong>We do not collect, store, or share any personal information.</strong></p>
+
+      <h3>Information we collect</h3>
+      <p>None. The app has no accounts, sign-in, analytics, advertising, tracking, or crash reporting, and it does not send data to us or to anyone else.</p>
+
+      <h3>Information stored on your device and in your iCloud</h3>
+      <p>The app saves which readings you have marked as read, whether you have started the reading plan, your preferred text size, and your reminder settings on your device. Your reading progress is also stored in your personal iCloud account (Apple's iCloud key-value storage) so it can sync between your devices. We cannot access this data; it is handled by Apple under Apple's privacy policy.</p>
+
+      <h3>Notifications</h3>
+      <p>If you turn on the optional daily reminder, notifications are scheduled locally on your device. No push-notification server is used and no information is sent anywhere.</p>
+
+      <h3>Network use</h3>
+      <p>All Scripture text and calendar data are built into the app and work offline. If you choose “Open in Tree of Life Version,” the passage opens on bible.com (or the Bible app by YouVersion, if installed), which is governed by that service's own privacy policy.</p>
+
+      <h3>Children</h3>
+      <p>The app does not knowingly collect information from anyone, including children under 13.</p>
+
+      <h3>Changes</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+
+      <h3>Contact</h3>
+      <p>Questions about this policy: <a href="mailto:markfomin@pm.me">markfomin@pm.me</a></p>
+    </section>
+  </div>
 </main>
-<footer>Shabbat Shalom</footer>
+<footer>Shabbat Shalom · Scripture: World Messianic Bible (public domain)</footer>
 </body>
 </html>
